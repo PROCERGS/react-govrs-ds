@@ -9,10 +9,12 @@ import {
 } from '../../../.storybook/docs/storyDocs'
 
 import { Footer } from './Footer'
+import { FooterTermsOfUse } from './FooterTermsOfUse'
 import './Footer.scss'
 import '../../foundations/styles/index.scss'
 
 import brasaoAsset from './assets/brasao-RS.svg?url'
+import procergsLogo from './assets/procergs.svg?url'
 
 const sampleItems = [
   {
@@ -102,6 +104,7 @@ export const FooterDocumentacao: Story = {
           <li><code>asidePosition</code>: <em>'before' | 'after'</em> — define se o aside aparece antes ou depois do sitemap.</li>
           <li><code>socialLinks</code>: objeto com campos opcionais <code>facebook</code>, <code>instagram</code>, <code>youtube</code>, <code>x</code>; os ícones são renderizados apenas quando o link correspondente é informado.</li>
           <li><code>license</code>: <em>string</em> — URL para a página da <strong>licença de uso</strong> exibida abaixo do rodapé.</li>
+          <li>Use <code>showTermsOfUse={'{false}'}</code> ao renderizar a faixa separadamente com <code>FooterTermsOfUse</code>.</li>
         </ul>
 
         <SandboxExample
@@ -174,6 +177,51 @@ export const FooterDocumentacao: Story = {
               </div>
             </Footer>
           </div>
+        </SandboxExample>
+      </SectionCard>
+    </DocsStoryLayout>
+  ),
+}
+
+export const FooterTermosDeUsoDoc: Story = {
+  name: 'Termos de uso',
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <DocsStoryLayout>
+      <DocsHero
+        eyebrow="Documentação guiada"
+        title={<h3 style={storyDocsStyles.heroTitle}>Termos de uso</h3>}
+        description="Faixa inferior do rodapé com conteúdo livre e imagem opcional."
+      />
+
+      <SectionCard title="Mapa de props" description="Configuração da faixa e do link de licença.">
+        <ul style={storyDocsStyles.list}>
+          <li><code>children</code> recebe o texto e os elementos React da faixa, como links.</li>
+          <li><code>image</code> recebe um objeto com <code>src</code> e <code>alt</code>. O separador aparece quando há conteúdo e imagem.</li>
+        </ul>
+
+        <SandboxExample
+          title="Faixa independente"
+          description="Use o componente separadamente para editar a faixa sem acessar o conteúdo principal do rodapé."
+          code={`<FooterTermsOfUse image={{ src: procergsLogo, alt: 'Procergs' }}>
+  Consulte os <a href="https://example.com/termos-de-uso"><strong>termos de uso</strong></a>.
+</FooterTermsOfUse>`}
+        >
+          <FooterTermsOfUse image={{ src: procergsLogo, alt: 'Procergs' }}>
+            Consulte os{' '}
+            <a href="https://example.com/termos-de-uso">
+              <strong>termos de uso</strong>
+            </a>
+            .
+          </FooterTermsOfUse>
+        </SandboxExample>
+
+        <SandboxExample
+          title="Somente texto"
+          description="A faixa pode ser exibida apenas com o conteúdo passado em children."
+          code={`<FooterTermsOfUse>Consulte os termos de uso do portal.</FooterTermsOfUse>`}
+        >
+          <FooterTermsOfUse>Consulte os termos de uso do portal.</FooterTermsOfUse>
         </SandboxExample>
       </SectionCard>
     </DocsStoryLayout>

@@ -37,5 +37,7 @@ export { Tooltip } from './Tooltip/Tooltip';
 export { Upload } from './Upload/Upload';
 
 export { Footer } from './Footer/Footer';
+export { FooterTermsOfUse } from './Footer/FooterTermsOfUse';
+export type { FooterTermsOfUseProps } from './Footer/FooterTermsOfUse';
 
 

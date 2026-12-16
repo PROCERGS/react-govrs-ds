@@ -1,6 +1,7 @@
 import { breakpoints } from '../../tokens'
 import { useEffect, useState } from 'react';
 import './Footer.scss'
+import { FooterTermsOfUse } from './FooterTermsOfUse';
 
 
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -44,10 +45,11 @@ export namespace Footer {
     asidePosition?: 'before' | 'after';
     socialLinks?: SocialLinks;
     license?: string;
+    showTermsOfUse?: boolean;
   }
 }
 
-export function Footer({ items = [], images = [], className = '', navigationLabel = 'Rodapé', children, asidePosition = 'after', socialLinks = {}, license = '' }: Footer.Props) {
+export function Footer({ items = [], images = [], className = '', navigationLabel = 'Rodapé', children, asidePosition = 'after', socialLinks = {}, license = '', showTermsOfUse = true }: Footer.Props) {
   const [openMap, setOpenMap] = useState<Record<number, boolean>>({});
   const [isMobile, setIsMobile] = useState(false);
 
@@ -209,25 +211,19 @@ export function Footer({ items = [], images = [], className = '', navigationLabe
           ))}
         </div>
         </div>
-        <div className="govrs-footer__bottom">
-          <div className="govrs-footer__separator" />
-          <div className="govrs-footer__license-row">
-            <p className="govrs-footer__license">
-              Texto destinado a exibição das informações relacionadas à{' '}
-              {license ? (
-                <a href={license} className="govrs-footer__license-link" target="_blank" rel="noopener noreferrer">
-                  <strong>licença de uso</strong>
-                </a>
-              ) : (
+        {showTermsOfUse && (
+          <FooterTermsOfUse image={{ src: procergsLogo, alt: 'Procergs' }} embedded>
+            Texto destinado à exibição das informações relacionadas à{' '}
+            {license ? (
+              <a href={license} target="_blank" rel="noopener noreferrer">
                 <strong>licença de uso</strong>
-              )}
-              .
-            </p>
-            <div className="govrs-footer__brand" aria-hidden="true">
-              <img className="govrs-footer__brand-logo" src={procergsLogo} alt="" />
-            </div>
-          </div>
-        </div>
+              </a>
+            ) : (
+              <strong>licença de uso</strong>
+            )}
+            .
+          </FooterTermsOfUse>
+        )}
       </div>
     </footer>
   );

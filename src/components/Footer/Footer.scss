@@ -13,7 +13,7 @@
 
 .govrs-footer__container {
   @include layout.govrs-layout-container;
-  padding-inline: 24px;
+  padding-inline: var(--govrs-space-scale-6, 1.5rem);
   box-sizing: border-box;
 }
 
@@ -158,69 +158,6 @@
   object-fit: contain;
 }
 
-.govrs-footer__bottom {
-  margin-top: 16px;
-  padding-top: 12px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-
-.govrs-footer__license-row {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0;
-  width: auto;
-  max-width: 100%;
-}
-
-.govrs-footer__brand {
-  display: flex;
-  align-items: center;
-  border-left: 1px solid var(--govrs-color-text-inverse, #ffffff);
-  margin-left: 12px;
-  padding-left: 12px;
-}
-
-.govrs-footer__brand-logo {
-  display: block;
-  width: 101px;
-  height: 21px;
-  object-fit: contain;
-}
-
-.govrs-footer__separator {
-  border-top: 1px solid var(--govrs-color-text-inverse, #ffffff);
-  height: 1px;
-  width: calc(100% + 48px);
-  margin: 0 -24px 12px;
-}
-
-.govrs-footer[data-mobile='true'] .govrs-footer__separator {
-  width: calc(100% + 32px);
-  margin: 0 -16px 12px;
-}
-
-.govrs-footer__license {
-  color: inherit;
-  font-size: 0.875rem;
-  margin: 0;
-  flex: 0 0 auto;
-}
-
-.govrs-footer__license-link {
-  color: inherit;
-  font-weight: var(--govrs-font-weight-semi-bold, 600);
-  text-decoration: none;
-}
-
-.govrs-footer__license-link:hover {
-  text-decoration: underline;
-}
-
 .govrs-footer__socialBlock {
   display: flex;
   flex-direction: column;
@@ -246,7 +183,7 @@
   }
 
   .govrs-footer[data-mobile='true'] .govrs-footer__container {
-    padding-inline: 16px;
+    padding-inline: var(--govrs-space-scale-4, 1rem);
   }
 
   .govrs-footer[data-mobile='true'] .govrs-footer__sublist {
@@ -302,28 +239,6 @@
   .govrs-footer__images-list {
     margin-left: 0;
   }
-
-  .govrs-footer__license-row {
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .govrs-footer__brand {
-    border: none;
-    margin: 0;
-    padding: 0;
-  }
-}
-
-.govrs-footer[data-mobile='true'] .govrs-footer__license-row {
-  flex-direction: column;
-  gap: 8px;
-}
-
-.govrs-footer[data-mobile='true'] .govrs-footer__brand {
-  border: none;
-  margin: 0;
-  padding: 0;
 }
 
 .govrs-footer[data-mobile='true'] .govrs-footer__sitemap {
