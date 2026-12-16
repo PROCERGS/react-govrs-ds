@@ -1,17 +1,19 @@
 import { Children, type ReactNode } from 'react';
 import './FooterTermsOfUse.scss';
 
-export interface FooterTermsOfUseProps {
-  children?: ReactNode;
-  image?: { src: string; alt: string };
-  embedded?: boolean;
+export namespace FooterTermsOfUse {
+  export interface Props {
+    children?: ReactNode;
+    image?: { src: string; alt: string };
+    embedded?: boolean;
+  }
 }
 
 export function FooterTermsOfUse({
   children,
   image,
   embedded = false,
-}: FooterTermsOfUseProps) {
+}: FooterTermsOfUse.Props) {
   const hasContent = Children.toArray(children).some(
     (child) => typeof child !== 'string' || child.trim().length > 0,
   );
