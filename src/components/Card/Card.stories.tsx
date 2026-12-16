@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react'
+import { expect, within } from '@storybook/test'
 
 import {
   DocsHero,
@@ -117,6 +118,11 @@ const meta = {
 export default meta
 
 type Story = StoryObj<typeof meta>
+
+type CardInteractiveArgs = Card.Props & {
+  modoContraste?: boolean
+  showInteractive?: boolean
+}
 
 function CardPostPreview() {
   return (
@@ -242,6 +248,7 @@ function CardPropsGuidePreview() {
       <StoryPreviewCard label="Icon">
         <ul style={storyDocsStyles.list}>
           <li>O foco fica em <code>image</code>, <code>title</code>, <code>description</code> e <code>href</code>.</li>
+          <li>O ícone fica acima do texto por padrão. A partir de 768 px, <code>iconPosition="left"</code> posiciona o ícone à esquerda e deixa a altura do cartão acompanhar o conteúdo.</li>
           <li><code>children</code>, <code>acao</code>, <code>itens</code>, <code>bodyImg</code>, <code>onLike</code> e <code>onShare</code> são ignorados nessa anatomia.</li>
         </ul>
       </StoryPreviewCard>
@@ -252,7 +259,7 @@ function CardPropsGuidePreview() {
 function CardInteractivePreview({
   showInteractive = true,
   ...args
-}: Card.Props & { showInteractive?: boolean }) {
+}: CardInteractiveArgs) {
   const variant = args.variant ?? 'post'
 
   return (
@@ -406,7 +413,7 @@ export const CardDocumentacao: Story = {
   ),
 }
 
-export const CardInterativo: Story = {
+export const CardInterativo: StoryObj<CardInteractiveArgs> = {
   name: 'Interativo',
   argTypes: {
     modoContraste: {
@@ -418,6 +425,13 @@ export const CardInterativo: Story = {
       control: { type: 'radio' },
       options: ['post', 'list', 'news', 'icon'],
       description: 'Seleciona a anatomia principal do card.',
+      table: { category: 'Composição' },
+    },
+    iconPosition: {
+      control: 'radio',
+      options: [undefined, 'left'],
+      if: { arg: 'variant', eq: 'icon' },
+      description: 'Posiciona o ícone à esquerda a partir de 768 px. Nos demais casos, o ícone fica acima do texto.',
       table: { category: 'Composição' },
     },
     size: {
@@ -535,4 +549,71 @@ export const CardVariantes: Story = {
     controls: { disable: true },
   },
   render: () => <CardVariantsPreview />,
+}
+
+export const CardPosicaoDoIcone: Story = {
+  name: 'Posição do ícone',
+  parameters: {
+    controls: { disable: true },
+  },
+  render: () => {
+    const iconProps = {
+      variant: 'icon',
+      title: 'Serviços digitais',
+      description: 'Consulte os serviços disponíveis.',
+      image: `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="72" height="32"><rect width="72" height="32" fill="#1a7235"/><path d="M24 16h24" stroke="white" stroke-width="4"/></svg>')}`,
+      href: '#servicos',
+      linkTarget: '_blank',
+    } satisfies Card.Props
+    const positions = [
+      { label: 'Padrão', value: undefined },
+      { label: 'À esquerda', value: 'left' },
+    ] satisfies { label: string; value: Card.IconPosition | undefined }[]
+
+    return (
+      <>
+        {(['small', 'large'] as const).map((size) => (
+          <section key={size} aria-label={`Tamanho ${size}`}>
+            <h4>{size}</h4>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16 }}>
+              {positions.map(({ label, value }) => (
+                <div key={label} role="group" aria-label={label} style={{ width: 240 }}>
+                  <p>{label}</p>
+                  <Card {...iconProps} size={size} iconPosition={value} />
+                </div>
+              ))}
+            </div>
+          </section>
+        ))}
+        <section aria-label="Coluna estreita" style={{ width: 144 }}>
+          <h4>Coluna estreita</h4>
+          <Card
+            variant="icon"
+            iconPosition="left"
+            size="large"
+            title="AcompanhamentoDeSolicitações"
+            description="Consulte aqui o andamento dos protocolos enviados."
+            href="#protocolos"
+            disabled
+          />
+        </section>
+      </>
+    )
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+
+    for (const size of ['small', 'large']) {
+      const section = within(canvas.getByRole('region', { name: `Tamanho ${size}` }))
+      const card = (name: string) => section.getByRole('group', { name }).querySelector('.govrs-card')
+
+      await expect(card('Padrão')).not.toHaveClass('govrs-card-icon--icon-left')
+      await expect(card('À esquerda')).toHaveClass('govrs-card-icon--icon-left')
+      await expect(within(section.getByRole('group', { name: 'À esquerda' })).getByRole('link'))
+        .toHaveAttribute('target', '_blank')
+    }
+
+    const narrow = within(canvas.getByRole('region', { name: 'Coluna estreita' }))
+    await expect(narrow.queryByRole('link')).not.toBeInTheDocument()
+  },
 }
