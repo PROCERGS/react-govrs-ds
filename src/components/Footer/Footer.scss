@@ -139,7 +139,13 @@
   width: 100%;
 }
 
+.govrs-footer__images:not(:has(img, .govrs-footer__socialBlock)) {
+  display: none;
+}
+
 .govrs-footer__images-list {
+  flex-wrap: wrap;
+  justify-content: flex-end;
   margin-left: auto;
   display: flex;
   gap: 16px;
@@ -171,7 +177,12 @@
   color: inherit;
 }
 
+.govrs-footer__socials a {
+  color: inherit;
+}
+
 .govrs-footer__socials {
+  flex-wrap: wrap;
   display: flex;
   gap: 12px;
   align-items: center;
