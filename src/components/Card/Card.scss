@@ -1,3 +1,5 @@
+@use '../../foundations/styles/sass-variables' as vars;
+
 .govrs-card {
   --govrs-card-border: transparent;
 
@@ -296,10 +298,63 @@
   color: var(--govrs-color-text-secondary, #333333);
 }
 
-.govrs-card-icon {
+@mixin card-icon-stacked-size {
   min-width: var(--govrs-size-card-icon-width, 10.9375rem) !important;
   max-width: var(--govrs-size-card-icon-width, 10.9375rem);
   max-height: var(--govrs-size-card-icon-height, 9.6875rem);
+}
+
+@media (width < #{vars.$govrs-breakpoint-tablet-lg}) {
+  .govrs-card-icon {
+    @include card-icon-stacked-size;
+    min-height: var(--govrs-size-card-icon-height, 9.6875rem);
+  }
+
+  .govrs-card.govrs-card-icon {
+    padding: var(--govrs-space-scale-4, 1rem);
+  }
+}
+
+@media (min-width: #{vars.$govrs-breakpoint-tablet-lg}) {
+  .govrs-card-icon:where(:not(.govrs-card-icon--icon-left)) {
+    @include card-icon-stacked-size;
+  }
+
+  .govrs-card.govrs-card-icon.govrs-card-icon--icon-left {
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: 0;
+    height: auto;
+    flex-direction: row;
+    align-items: center;
+    padding: var(--govrs-space-scale-3, 0.75rem);
+    gap: var(--govrs-space-scale-4, 1rem);
+
+    &.large {
+      padding: var(--govrs-space-scale-5, 1.25rem);
+    }
+
+    > .govrs-card-icon-img {
+      width: var(--govrs-size-icon-lg, 2.5rem);
+      height: auto;
+      max-height: none;
+      aspect-ratio: 1;
+      flex: none;
+      margin: 0;
+      object-fit: contain;
+    }
+
+    > .govrs-card-header {
+      flex: 1;
+      min-width: 0;
+      min-height: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .govrs-card-header-text {
+      align-self: center;
+    }
+  }
 }
 
 .govrs-card-header-placeholder {
@@ -317,6 +372,18 @@
   margin-top: auto;
   margin-bottom: auto;
   object-fit: fill;
+}
+
+.govrs-card-icon .govrs-card-header-text {
+  min-width: 0;
+}
+
+.govrs-card-icon .govrs-card-header h3 {
+  font-size: var(--govrs-font-size-16, 1rem);
+  font-weight: var(--govrs-font-weight-medium, 500);
+  overflow-wrap: anywhere;
+  text-align: center;
+  white-space: normal;
 }
 
 .small {
