@@ -249,6 +249,8 @@ function CardPropsGuidePreview() {
         <ul style={storyDocsStyles.list}>
           <li>O foco fica em <code>image</code>, <code>title</code>, <code>description</code> e <code>href</code>.</li>
           <li>O ícone fica acima do texto por padrão. A partir de 768 px, <code>iconPosition="left"</code> posiciona o ícone à esquerda e deixa a altura do cartão acompanhar o conteúdo.</li>
+          <li>Abaixo de 768 px, o cartão usa os tokens de dimensão da variante icon: 10.9375rem de largura mínima e 9.6875rem de altura mínima.</li>
+          <li>Com <code>iconPosition="left"</code>, o título usa 16 px abaixo de 720 px e 24 px a partir de 720 px.</li>
           <li><code>children</code>, <code>acao</code>, <code>itens</code>, <code>bodyImg</code>, <code>onLike</code> e <code>onShare</code> são ignorados nessa anatomia.</li>
         </ul>
       </StoryPreviewCard>
@@ -609,6 +611,8 @@ export const CardPosicaoDoIcone: Story = {
 
       await expect(card('Padrão')).not.toHaveClass('govrs-card-icon--icon-left')
       await expect(card('À esquerda')).toHaveClass('govrs-card-icon--icon-left')
+      const title = within(section.getByRole('group', { name: 'À esquerda' })).getByRole('heading', { level: 3 })
+      await expect(window.getComputedStyle(title).fontSize).toBe(window.innerWidth >= 720 ? '24px' : '16px')
       await expect(within(section.getByRole('group', { name: 'À esquerda' })).getByRole('link'))
         .toHaveAttribute('target', '_blank')
     }

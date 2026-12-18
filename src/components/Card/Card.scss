@@ -307,6 +307,11 @@
 @media (width < #{vars.$govrs-breakpoint-tablet-lg}) {
   .govrs-card-icon {
     @include card-icon-stacked-size;
+    min-height: var(--govrs-size-card-icon-height, 9.6875rem);
+  }
+
+  .govrs-card.govrs-card-icon {
+    padding: var(--govrs-space-scale-4, 1rem);
   }
 }
 
@@ -367,6 +372,18 @@
   margin-top: auto;
   margin-bottom: auto;
   object-fit: fill;
+}
+
+.govrs-card-icon .govrs-card-header-text {
+  min-width: 0;
+}
+
+.govrs-card-icon .govrs-card-header h3 {
+  font-size: var(--govrs-font-size-16, 1rem);
+  font-weight: var(--govrs-font-weight-medium, 500);
+  overflow-wrap: anywhere;
+  text-align: center;
+  white-space: normal;
 }
 
 .small {
