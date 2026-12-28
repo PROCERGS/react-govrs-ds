@@ -766,11 +766,13 @@ function CardVariant({
   const gridStyle = {
     '--govrs-list-card-cols': perRow,
   } as CSSProperties
+  const isIconList = items.length > 0 && items.every((item) => item.variant === 'icon')
 
   return (
     <div
       className={joinClassNames(
         'govrs-list-card',
+        isIconList && 'govrs-list-card--icon',
         overflow === 'scroll' && 'govrs-list-card--scroll',
         className,
       )}

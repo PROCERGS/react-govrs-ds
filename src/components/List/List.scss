@@ -491,6 +491,34 @@ a.govrs-list-default__inner:focus-visible {
   }
 }
 
+@media (max-width: 359px) {
+  .govrs-list-card--icon:not(.govrs-list-card--scroll) {
+    grid-template-columns: minmax(162px, 1fr);
+  }
+}
+
+@media (max-width: 991px) {
+  .govrs-list-card--icon:not(.govrs-list-card--scroll) {
+    .govrs-list-card__item > .govrs-card.govrs-card-icon {
+      width: 100%;
+      box-sizing: border-box;
+      min-width: 162px !important;
+      max-height: none;
+    }
+
+    .govrs-card.govrs-card-icon .govrs-card-header,
+    .govrs-card.govrs-card-icon .govrs-card-header-text {
+      min-width: 0;
+    }
+  }
+}
+
+@media (min-width: 360px) and (max-width: 991px) {
+  .govrs-list-card--icon:not(.govrs-list-card--scroll) {
+    grid-template-columns: repeat(2, minmax(162px, 1fr));
+  }
+}
+
 .govrs-list-file {
   display: flex;
   flex-direction: column;

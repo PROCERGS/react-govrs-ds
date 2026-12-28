@@ -56,6 +56,53 @@ const cardItems: List.CardItem[] = [
   },
 ]
 
+const iconCardItems: List.CardItem[] = [
+  {
+    id: 'icon-card-services',
+    title: 'Serviços digitais',
+    description: 'Consulte os serviços disponíveis.',
+    variant: 'icon',
+    image: 'https://api.iconify.design/mdi/lightbulb-on.svg?color=%231A7235&width=200&height=200',
+    href: '#servicos',
+  },
+  {
+    id: 'icon-card-protocols',
+    title: 'Acompanhe solicitações',
+    description: 'Consulte o andamento dos seus protocolos.',
+    variant: 'icon',
+    image: 'https://api.iconify.design/mdi/file-document-outline.svg?color=%231A7235&width=200&height=200',
+    href: '#protocolos',
+  },
+  {
+    id: 'icon-card-education',
+    title: 'Educação',
+    description: 'Acesse informações e serviços de educação.',
+    variant: 'icon',
+    image: 'https://api.iconify.design/mdi/school-outline.svg?color=%231A7235&width=200&height=200',
+    href: '#educacao',
+  },
+  {
+    id: 'icon-card-health',
+    title: 'Saúde',
+    description: 'Encontre serviços e orientações de saúde.',
+    variant: 'icon',
+    image: 'https://api.iconify.design/mdi/heart-pulse.svg?color=%231A7235&width=200&height=200',
+    href: '#saude',
+  },
+]
+
+function IconCardResponsivePreview() {
+  return (
+    <div style={{ ...storyDocsStyles.previewStage, justifyItems: 'stretch' }}>
+      <List variant="card" items={iconCardItems} perRow={3} />
+      <p style={storyDocsStyles.statText}>
+        A variante <code>icon</code> usa uma coluna abaixo de 360 px, duas colunas
+        entre 360 px e 991 px e, a partir de 992 px, respeita <code>perRow</code>.
+      </p>
+    </div>
+  )
+}
+
 function CardVariantGalleryPreview() {
   const rows = [
     { label: 'Uma coluna', perRow: 1, items: cardItems.slice(0, 2) },
@@ -225,7 +272,7 @@ function CardPropsGuidePreview() {
         <ul style={storyDocsStyles.list}>
           <li><code>perRow</code> controla quantas colunas aparecem por linha.</li>
           <li>Use <code>1</code> quando a intenção for uma pilha vertical.</li>
-          <li>Em telas menores, a grade cai automaticamente para uma coluna.</li>
+          <li>Em telas de até 45rem, cards comuns ficam em uma coluna e cards da variante <code>icon</code> ficam em duas, ajustando-se à largura da coluna.</li>
         </ul>
       </StoryPreviewCard>
 
@@ -293,8 +340,34 @@ export const Documentacao: Story = {
           <List variant="card" items={cardItems} perRow={3} />
         </SandboxExample>
       </SectionCard>
+
+      <SectionCard
+        title="Grade responsiva de ícones"
+        description="Cards da variante icon usam duas colunas em telas de até 45rem; em telas maiores, respeitam perRow."
+      >
+        <SandboxExample
+          title="Cards de ícone em telas menores"
+          description="Redimensione o preview para conferir a mudança automática entre duas e três colunas."
+          code={`<List variant="card" items={iconCardItems} perRow={3} />`}
+          notes={[
+            'A regra de duas colunas se aplica apenas quando todos os itens usam variant icon.',
+            'O comportamento de overflow="scroll" não é alterado.',
+            'Títulos e descrições quebram entre palavras; o card cresce em altura para acomodar o conteúdo.',
+          ]}
+        >
+          <IconCardResponsivePreview />
+        </SandboxExample>
+      </SectionCard>
     </DocsStoryLayout>
   ),
+}
+
+export const GradeResponsivaIcon: Story = {
+  name: 'Grade responsiva - ícones',
+  parameters: {
+    controls: { disable: true },
+  },
+  render: () => <IconCardResponsivePreview />,
 }
 
 export const Interativo: Story = {

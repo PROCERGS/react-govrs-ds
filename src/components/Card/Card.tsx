@@ -7,6 +7,7 @@ import './Card.scss'
 
 type CardVariant = 'post' | 'list' | 'news' | 'icon';
 type CardSize = 'small' | 'large';
+type CardIconPosition = 'left';
 
 type CardAction = {
   label: string;
@@ -20,6 +21,7 @@ type CardProps = {
   image?: string;
   imageAlt?: string;
   size?: CardSize;
+  iconPosition?: CardIconPosition;
   disabled?: boolean;
   href?: string;
   linkTarget?: '_blank' | '_self';
@@ -528,11 +530,16 @@ function Icon({
   href,
   linkTarget,
   size,
+  iconPosition,
 }: CardProps) {
   const hasStretchedLink = Boolean(href && !disabled);
+  const iconClassName =
+    iconPosition === 'left'
+      ? 'govrs-card-icon govrs-card-icon--icon-left'
+      : 'govrs-card-icon';
 
   return (
-    <div className={getCardClassName(size, disabled, 'govrs-card-icon', hasStretchedLink)}>
+    <div className={getCardClassName(size, disabled, iconClassName, hasStretchedLink)}>
       {hasStretchedLink && href ? (
         <CardStretchedLink href={href} title={title} linkTarget={linkTarget} />
       ) : null}
@@ -564,6 +571,7 @@ export function Card({
   image,
   imageAlt,
   size,
+  iconPosition,
   disabled,
   href,
   linkTarget,
@@ -606,6 +614,7 @@ export function Card({
         image={image}
         imageAlt={imageAlt}
         size={size}
+        iconPosition={iconPosition}
         disabled={disabled}
         href={href}
         linkTarget={linkTarget}
@@ -641,4 +650,5 @@ export function Card({
 export namespace Card {
   export type Props = CardProps;
   export type Variant = CardVariant;
+  export type IconPosition = CardIconPosition;
 }
