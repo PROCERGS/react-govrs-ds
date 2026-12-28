@@ -1,6 +1,7 @@
 import { breakpoints } from '../../tokens'
 import { useEffect, useState } from 'react';
 import './Footer.scss'
+import { FooterTermsOfUse } from './FooterTermsOfUse';
 
 
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -37,17 +38,19 @@ export namespace Footer {
 
   export interface Props {
     items?: Section[];
-    images?: string[];
+    logo?: { src: string; alt: string } | null;
+    images?: (string | { src: string; alt: string })[];
     className?: string;
     navigationLabel?: string;
     children?: React.ReactNode;
     asidePosition?: 'before' | 'after';
-    socialLinks?: SocialLinks;
+    socialLinks?: SocialLinks | { id: string; href: string; title: string; icon: React.ReactNode }[];
     license?: string;
+    showTermsOfUse?: boolean;
   }
 }
 
-export function Footer({ items = [], images = [], className = '', navigationLabel = 'Rodapé', children, asidePosition = 'after', socialLinks = {}, license = '' }: Footer.Props) {
+export function Footer({ items = [], logo = { src: brasao, alt: 'Brasão do RS' }, images = [], className = '', navigationLabel = 'Rodapé', children, asidePosition = 'after', socialLinks = {}, license = '', showTermsOfUse = true }: Footer.Props) {
   const [openMap, setOpenMap] = useState<Record<number, boolean>>({});
   const [isMobile, setIsMobile] = useState(false);
 
@@ -76,14 +79,14 @@ export function Footer({ items = [], images = [], className = '', navigationLabe
     setOpenMap((s) => ({ ...s, [index]: !s[index] }));
   };
 
-  const hasSocial = !!(socialLinks && (socialLinks.facebook || socialLinks.instagram || socialLinks.youtube || socialLinks.x));
+  const hasSocial = Array.isArray(socialLinks) ? socialLinks.length > 0 : !!(socialLinks && (socialLinks.facebook || socialLinks.instagram || socialLinks.youtube || socialLinks.x));
 
   return (
     <footer className={`govrs-footer ${className}`} data-mobile={isMobile}>
       <div className="govrs-footer__container">
-        <figure className="govrs-footer__brasao" aria-hidden="true">
-          <img src={brasao} alt="Brasão do RS" />
-        </figure>
+        {logo && <figure className="govrs-footer__brasao">
+          <img src={logo.src} alt={logo.alt} />
+        </figure>}
         <div className="govrs-footer__content">
         {asidePosition === 'before' && children ? (
           <aside className={`govrs-footer__aside govrs-footer__aside--before`} aria-label="footer-aside">
@@ -179,6 +182,11 @@ export function Footer({ items = [], images = [], className = '', navigationLabe
           <div className="govrs-footer__socialBlock">
             <div className="govrs-footer__social-title">Redes Sociais</div>
             <div className="govrs-footer__socials">
+              {Array.isArray(socialLinks) ? socialLinks.map(({ id, href, title, icon }) => (
+                <a key={id} href={href} aria-label={title} target="_blank" rel="noopener noreferrer">
+                  {icon}
+                </a>
+              )) : <>
               {socialLinks.facebook && (
                 <a href={socialLinks.facebook} aria-label="Facebook" target="_blank" rel="noopener noreferrer">
                   <img src={facebookIcon} alt="facebook" />
@@ -199,35 +207,30 @@ export function Footer({ items = [], images = [], className = '', navigationLabe
                   <img src={xIcon} alt="x" />
                 </a>
               )}
+              </>}
             </div>
           </div>
         ) : null}
 
         <div className="govrs-footer__images-list">
-          {(images.length > 0 ? images : []).map((src, i) => (
-            <img key={i} src={src} alt="rodape-logo" />
+          {images.map((image, i) => (
+            <img key={i} src={typeof image === 'string' ? image : image.src} alt={typeof image === 'string' ? 'rodape-logo' : image.alt} />
           ))}
         </div>
         </div>
-        <div className="govrs-footer__bottom">
-          <div className="govrs-footer__separator" />
-          <div className="govrs-footer__license-row">
-            <p className="govrs-footer__license">
-              Texto destinado a exibição das informações relacionadas à{' '}
-              {license ? (
-                <a href={license} className="govrs-footer__license-link" target="_blank" rel="noopener noreferrer">
-                  <strong>licença de uso</strong>
-                </a>
-              ) : (
+        {showTermsOfUse && (
+          <FooterTermsOfUse image={{ src: procergsLogo, alt: 'Procergs' }} embedded>
+            Texto destinado à exibição das informações relacionadas à{' '}
+            {license ? (
+              <a href={license} target="_blank" rel="noopener noreferrer">
                 <strong>licença de uso</strong>
-              )}
-              .
-            </p>
-            <div className="govrs-footer__brand" aria-hidden="true">
-              <img className="govrs-footer__brand-logo" src={procergsLogo} alt="" />
-            </div>
-          </div>
-        </div>
+              </a>
+            ) : (
+              <strong>licença de uso</strong>
+            )}
+            .
+          </FooterTermsOfUse>
+        )}
       </div>
     </footer>
   );

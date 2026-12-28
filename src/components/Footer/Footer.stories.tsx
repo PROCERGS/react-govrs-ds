@@ -9,10 +9,12 @@ import {
 } from '../../../.storybook/docs/storyDocs'
 
 import { Footer } from './Footer'
+import { FooterTermsOfUse } from './FooterTermsOfUse'
 import './Footer.scss'
 import '../../foundations/styles/index.scss'
 
 import brasaoAsset from './assets/brasao-RS.svg?url'
+import procergsLogo from './assets/procergs.svg?url'
 
 const sampleItems = [
   {
@@ -95,13 +97,15 @@ export const FooterDocumentacao: Story = {
       <SectionCard title="Estrutura" description="Propriedades (props) do componente Footer e exemplos de uso.">
         <ul style={storyDocsStyles.list}>
           <li><code>items</code>: Array de seções com <code>title</code> e <code>items</code>.</li>
-          <li><code>images</code>: Array&lt;string&gt; opcional de URLs para logotipos exibidos abaixo das colunas.</li>
+          <li><code>logo</code> recebe src e alt para substituir o brasão. Omita para manter o padrão ou passe null para ocultar.</li>
+          <li><code>images</code> recebe uma lista ordenada de URLs ou objetos com src e alt para os logotipos inferiores.</li>
           <li><code>navigationLabel</code>: <em>string</em> — label acessível para a navegação do rodapé.</li>
           
           <li><code>children</code>: o conteúdo adicional renderizado como aside é passado como <code>ReactNode</code> em <code>children</code>.</li>
           <li><code>asidePosition</code>: <em>'before' | 'after'</em> — define se o aside aparece antes ou depois do sitemap.</li>
-          <li><code>socialLinks</code>: objeto com campos opcionais <code>facebook</code>, <code>instagram</code>, <code>youtube</code>, <code>x</code>; os ícones são renderizados apenas quando o link correspondente é informado.</li>
+          <li><code>socialLinks</code> aceita uma lista de objetos com id, href, title e icon (ReactNode) ou um objeto com campos opcionais <code>facebook</code>, <code>instagram</code>, <code>youtube</code>, <code>x</code>; os ícones são renderizados apenas quando o link correspondente é informado.</li>
           <li><code>license</code>: <em>string</em> — URL para a página da <strong>licença de uso</strong> exibida abaixo do rodapé.</li>
+          <li>Use <code>showTermsOfUse={'{false}'}</code> ao renderizar a faixa separadamente com <code>FooterTermsOfUse</code>.</li>
         </ul>
 
         <SandboxExample
@@ -180,6 +184,51 @@ export const FooterDocumentacao: Story = {
   ),
 }
 
+export const FooterTermosDeUsoDoc: Story = {
+  name: 'Termos de uso',
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <DocsStoryLayout>
+      <DocsHero
+        eyebrow="Documentação guiada"
+        title={<h3 style={storyDocsStyles.heroTitle}>Termos de uso</h3>}
+        description="Faixa inferior do rodapé com conteúdo livre e imagem opcional."
+      />
+
+      <SectionCard title="Mapa de props" description="Configuração da faixa e do link de licença.">
+        <ul style={storyDocsStyles.list}>
+          <li><code>children</code> recebe o texto e os elementos React da faixa, como links.</li>
+          <li><code>image</code> recebe um objeto com <code>src</code> e <code>alt</code>. O separador aparece quando há conteúdo e imagem.</li>
+        </ul>
+
+        <SandboxExample
+          title="Faixa independente"
+          description="Use o componente separadamente para editar a faixa sem acessar o conteúdo principal do rodapé."
+          code={`<FooterTermsOfUse image={{ src: procergsLogo, alt: 'Procergs' }}>
+  Consulte os <a href="https://example.com/termos-de-uso"><strong>termos de uso</strong></a>.
+</FooterTermsOfUse>`}
+        >
+          <FooterTermsOfUse image={{ src: procergsLogo, alt: 'Procergs' }}>
+            Consulte os{' '}
+            <a href="https://example.com/termos-de-uso">
+              <strong>termos de uso</strong>
+            </a>
+            .
+          </FooterTermsOfUse>
+        </SandboxExample>
+
+        <SandboxExample
+          title="Somente texto"
+          description="A faixa pode ser exibida apenas com o conteúdo passado em children."
+          code={`<FooterTermsOfUse>Consulte os termos de uso do portal.</FooterTermsOfUse>`}
+        >
+          <FooterTermsOfUse>Consulte os termos de uso do portal.</FooterTermsOfUse>
+        </SandboxExample>
+      </SectionCard>
+    </DocsStoryLayout>
+  ),
+}
+
 export const FooterInterativo: Story = {
   name: 'Interativo',
   argTypes: {
@@ -189,6 +238,7 @@ export const FooterInterativo: Story = {
       table: { category: 'Acessibilidade' },
     },
     items: { control: 'object', table: { category: 'Conteúdo' } },
+    logo: { control: 'object', table: { category: 'Conteúdo' } },
     images: { control: 'object', table: { category: 'Conteúdo' } },
     navigationLabel: { control: 'text', table: { category: 'Acessibilidade' } },
     asidePosition: {
